@@ -7,15 +7,22 @@
 
     <style name="Theme.NiceStart2" parent="Base.Theme.NiceStart2" />
 
+    <!-- 1. Tema que aplicarás a Signup en el AndroidManifest.xml -->
     <style name="Theme.Nicestart.ActionBar.Transparent" parent="Theme.MaterialComponents.DayNight">
-        <!-- Mantener el ActionBar y hacerlo superponer el contenido -->
         <item name="windowActionBar">true</item>
         <item name="windowActionBarOverlay">true</item>
-        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:textColorPrimary">@color/white</item>
-        <!-- Hacer el fondo de la ventana del contenido transparente -->
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <!-- Estilo del ActionBar -->
-        <item name="actionBarStyle">@style/Theme.Nicestart.ActionBar.Transparent</item>
+        <item name="colorControlNormal">@color/white</item>
+
+        <!-- Apunta al estilo específico del ActionBar (no al Theme) -->
+        <item name="actionBarStyle">@style/Widget.Nicestart.ActionBar.Transparent</item>
+    </style>
+
+    <!-- 2. Estilo específico de la barra transparente y sin sombra -->
+    <style name="Widget.Nicestart.ActionBar.Transparent" parent="Widget.AppCompat.ActionBar">
+        <item name="background">@android:color/transparent</item>
+        <item name="elevation">0dp</item>
     </style>
 </resources>
